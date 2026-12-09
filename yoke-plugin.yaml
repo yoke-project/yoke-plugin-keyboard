@@ -1,0 +1,9 @@
+plugin: 1
+id: com.yoke.keyboard
+language: rust
+program: keyboard
+manifest: plugin/com.yoke.keyboard.yaml
+build:
+  in: plugin/
+  run: cargo build --release --target "$YOKE_RUST_TARGET" && cp "target/$YOKE_RUST_TARGET/release/keyboard" "$YOKE_OUT/keyboard"
+architectures: [x86_64, aarch64]

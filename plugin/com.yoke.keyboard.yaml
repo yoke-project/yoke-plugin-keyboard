@@ -1,0 +1,27 @@
+manifest: 1
+id: com.yoke.keyboard
+protocol: 1
+streams:
+  - id: keyboard.status
+commands:
+  - id: keyboard.layout.switch
+  - id: keyboard.layouts.set
+queries:
+  - id: keyboard.status
+  - id: keyboard.layouts
+capabilities:
+  - name: query.keyboard.status.answer
+    governs:
+      query: keyboard.status
+  - name: query.keyboard.layouts.answer
+    governs:
+      query: keyboard.layouts
+  - name: command.keyboard.layout.switch.accept
+    governs:
+      command: keyboard.layout.switch
+  - name: command.keyboard.layouts.set.accept
+    governs:
+      command: keyboard.layouts.set
+  - name: stream.keyboard.status.publish
+    governs:
+      stream: keyboard.status
